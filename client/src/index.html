@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Card Generator</title>
+    <link rel="icon" type="image/png" href="../assets/flavicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Pokémon Card Generator</h1>
+        <p>Digite o nome de um Pokémon para gerar sua ficha técnica e descobrir o nível de raridade!</p>
+    </header>
+
+    <main>
+        <section id="controls">
+            <input type="text" id="pokemon-name-input" placeholder="Digite o nome do Pokémon (ex: pikachu)">
+            <button id="search-button">Buscar Pokémon</button>
+        </section>
+
+        <section id="card-container">
+            <p id="initial-message">Aguardando busca...</p>
+        </section>
+    </main>
+
+    <div id="toast-message" class="toast hidden"></div> 
+
+    <script src="main.js"></script>
+</body>
+</html>

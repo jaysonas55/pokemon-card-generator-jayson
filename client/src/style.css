@@ -1,0 +1,226 @@
+/* ----------------- Reset and Global Styles ----------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f4f8; 
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    color: #007bff; 
+    margin-bottom: 5px;
+}
+
+main {
+    width: 100%;
+    max-width: 600px;
+}
+
+/* ----------------- Controls and Input ----------------- */
+#controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#pokemon-name-input {
+    flex-grow: 1; 
+    padding: 12px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#search-button {
+    padding: 12px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+#search-button:hover {
+    background-color: #0056b3;
+}
+
+/* ----------------- Card Container ----------------- */
+#card-container {
+    display: flex;
+    justify-content: center;
+    min-height: 480px; /* Garante que o espaço seja reservado */
+}
+
+#initial-message, .loading-message {
+    text-align: center;
+    color: #666;
+    padding: 20px;
+    font-style: italic;
+}
+
+/* ----------------- Toast Notifications ----------------- */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    background-color: #dc3545;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    opacity: 0.95;
+    transition: opacity 0.5s, visibility 0.5s;
+    visibility: hidden;
+}
+
+.toast.hidden {
+    visibility: hidden;
+    opacity: 0;
+}
+
+.toast.visible {
+    visibility: visible;
+    opacity: 0.95;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ----------------- Pokémon Card Styles ----------------- */
+.pokemon-card {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease-in-out;
+    background: #ffffff; 
+    border: 5px solid #333; 
+}
+
+.pokemon-card:hover {
+    transform: translateY(-5px);
+}
+
+.pokemon-card h2 {
+    font-size: 2em;
+    margin-bottom: 10px;
+    text-transform: capitalize;
+    color: inherit; 
+}
+
+.pokemon-image {
+    width: 150px;
+    height: 150px;
+    margin: 10px 0 20px;
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.4));
+    image-rendering: pixelated; /* Para sprites clássicos */
+}
+
+
+/* ----------------- Rarity Badge ----------------- */
+.rarity-badge {
+    background: linear-gradient(45deg, #ffd700, #ff8c00); 
+    color: #333;
+    padding: 10px;
+    border-radius: 10px;
+    margin: 15px 0;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.7); 
+    border: 3px solid white;
+}
+
+.rarity-badge p {
+    font-size: 0.8em;
+    font-weight: bold;
+    margin: 0;
+}
+
+.rarity-badge h3 {
+    font-size: 1.8em;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-top: 5px;
+    color: #8b4513; 
+}
+
+/* ----------------- Card Types ----------------- */
+.card-types {
+    margin: 10px 0;
+}
+
+.type-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 2px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: bold;
+    color: white; 
+    background-color: #555;
+}
+
+/* ----------------- Card Details ----------------- */
+.card-details {
+    text-align: left;
+    margin-top: 15px;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 5px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px;
+    border-bottom: 1px dashed #aaa;
+}
+
+.stat-name {
+    font-weight: bold;
+}
+
+.total-stats {
+    margin-top: 10px;
+    font-size: 1.1em;
+}
+
+/* ----------------- Dinamic Colors by Type ----------------- */
+
+.pokemon-card.electric { background: #FFFACD; border-color: #FFD700; }
+.pokemon-card.fire { background: #FFDAB9; border-color: #FF4500; }
+.pokemon-card.water { background: #B0E0E6; border-color: #1E90FF; }
+.pokemon-card.grass { background: #F0FFF0; border-color: #3CB371; }
+.pokemon-card.normal { background: #F5F5F5; border-color: #A9A9A9; }
+.pokemon-card.bug { background: #F0FFF0; border-color: #8BC34A; }
+.pokemon-card.poison { background: #E6E6FA; border-color: #9370DB; }
+.pokemon-card.flying { background: #F5FFFA; border-color: #ADD8E6; }
+.pokemon-card.fairy { background: #FFF0F5; border-color: #FF69B4; }
+.pokemon-card.psychic { background: #FAF0E6; border-color: #FF69B4; }
+.pokemon-card.rock { background: #F5DEB3; border-color: #B8860B; }

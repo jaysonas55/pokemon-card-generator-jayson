@@ -1,0 +1,5 @@
+# Ignorar módulos e pastas de build
+node_modules/
+
+# Ignorar arquivos de configuração do sistema
+.DS_Store

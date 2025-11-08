@@ -1,0 +1,47 @@
+## Visão Geral do Projeto
+
+Este projeto Full-Stack foi desenvolvido para demonstrar proficiência na integração de Front-end e Back-end, consumo de API e, principalmente, **manipulação criativa de dados** baseada em lógica de negócios.
+
+A aplicação permite ao usuário buscar um Pokémon pelo nome e gera uma ficha técnica estilizada (um "Card Pokémon") que, além de dados básicos da PokeAPI, exibe um **Nível de Raridade Calculado** por um algoritmo customizado.
+
+---
+
+## Tecnologias Utilizadas
+
+O projeto utiliza uma arquitetura em duas camadas (**Front-end/Back-end**), garantindo a comunicação via HTTP/JSON.
+
+| Camada | Tecnologia | Função |
+| :--- | :--- | :--- |
+| **Front-end** | **HTML5, CSS3, JavaScript (Vanilla JS/Fetch)** | Interface do usuário e renderização dinâmica do Card. |
+| **Back-end** | **Node.js, Express** | Servidor HTTP, roteamento e processamento da lógica de negócios. |
+| **API Externa** | **Axios** | Cliente HTTP para buscar dados na [PokeAPI](https://pokeapi.co/). |
+| **Comunicação** | **CORS** | Middleware essencial para permitir a comunicação Front-end (porta do navegador) com o Back-end (porta 3000). |
+
+---
+
+## O Diferencial: Lógica de Raridade Customizada
+
+O valor central e ponto de destaque do projeto é a função **`calculateRarity`** implementada no **Back-end (`server.js`)**. Esta função demonstra a capacidade de ir além da consulta da API, aplicando regras de negócio complexas:
+
+### Fatores Determinantes da Classificação:
+
+1.  **Força (Base Stats):** A raridade inicial é definida pela soma total dos Base Stats (HP, Ataque, Defesa, etc.), classificando o Pokémon em categorias como **Comum, Raro, Épico, Lendário** e **Mitológico** (para valores $\ge 600$).
+2.  **Bônus por Multi-Tipo:** Pokémons com dois tipos recebem uma **promoção de um nível** na raridade, valorizando a complexidade das tipagens.
+3.  **Fator Ícone (Lógica de Negócios):** Para garantir que Pokémons culturalmente valiosos (como **Pikachu** e **Charizard**) tenham uma classificação adequada, foi implementada uma regra que os classifica como **"ÍCONE ÉPICO"**, ignorando o baixo valor de stats base e priorizando o valor percebido.
+
+> **Exemplo:** Um Pokémon como **Pikachu** (stats medianos) é classificado como **ÍCONE ÉPICO**, o que reflete uma análise mais profunda do que apenas os dados brutos da API.
+
+---
+
+## Como Instalar e Rodar
+
+Siga os passos abaixo para iniciar o projeto em sua máquina:
+
+### 1. Pré-requisitos
+Certifique-se de ter o **Node.js** e o **npm** instalados.
+
+### 2. Configuração do Back-end
+Navegue até a pasta do servidor (`/server`) e instale as dependências:
+```bash
+cd server
+npm install
