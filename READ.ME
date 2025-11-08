@@ -1,47 +1,49 @@
-## Visão Geral do Projeto
+# Pokémon Card Generator - Full-Stack Project
 
-Este projeto Full-Stack foi desenvolvido para demonstrar proficiência na integração de Front-end e Back-end, consumo de API e, principalmente, **manipulação criativa de dados** baseada em lógica de negócios.
+## Project Overview
 
-A aplicação permite ao usuário buscar um Pokémon pelo nome e gera uma ficha técnica estilizada (um "Card Pokémon") que, além de dados básicos da PokeAPI, exibe um **Nível de Raridade Calculado** por um algoritmo customizado.
+This Full-Stack project was developed to demonstrate proficiency in Front-end and Back-end integration, API consumption, and most importantly, **creative data manipulation** based on custom business logic.
+
+The application allows the user to search for a Pokémon by name and generates a stylized technical card ("Pokémon Card") that, besides fetching basic PokeAPI data, displays a **Calculated Rarity Level** determined by a custom algorithm.
 
 ---
 
-## Tecnologias Utilizadas
+## Technologies Used
 
-O projeto utiliza uma arquitetura em duas camadas (**Front-end/Back-end**), garantindo a comunicação via HTTP/JSON.
+The project uses a two-tier architecture (**Front-end/Back-end**) ensuring communication via HTTP/JSON.
 
-| Camada | Tecnologia | Função |
+| Layer | Technology | Role |
 | :--- | :--- | :--- |
-| **Front-end** | **HTML5, CSS3, JavaScript (Vanilla JS/Fetch)** | Interface do usuário e renderização dinâmica do Card. |
-| **Back-end** | **Node.js, Express** | Servidor HTTP, roteamento e processamento da lógica de negócios. |
-| **API Externa** | **Axios** | Cliente HTTP para buscar dados na [PokeAPI](https://pokeapi.co/). |
-| **Comunicação** | **CORS** | Middleware essencial para permitir a comunicação Front-end (porta do navegador) com o Back-end (porta 3000). |
+| **Front-end** | **HTML5, CSS3, JavaScript (Vanilla JS/Fetch)** | User interface and dynamic card rendering. |
+| **Back-end** | **Node.js, Express** | HTTP server, routing, and business logic processing. |
+| **External API** | **Axios** | HTTP client for fetching data from the [PokeAPI](https://pokeapi.co/). |
+| **Communication** | **CORS** | Essential middleware to allow communication between the Front-end (browser port) and the Back-end (port 3000). |
 
 ---
 
-## O Diferencial: Lógica de Raridade Customizada
+## The Differentiator: Custom Rarity Logic
 
-O valor central e ponto de destaque do projeto é a função **`calculateRarity`** implementada no **Back-end (`server.js`)**. Esta função demonstra a capacidade de ir além da consulta da API, aplicando regras de negócio complexas:
+The central value and highlight of this project is the **`calculateRarity`** function implemented in the **Back-end (`server.js`)**. This function demonstrates the ability to go beyond simple API querying by applying complex business rules:
 
-### Fatores Determinantes da Classificação:
+### Factors Determining Classification:
 
-1.  **Força (Base Stats):** A raridade inicial é definida pela soma total dos Base Stats (HP, Ataque, Defesa, etc.), classificando o Pokémon em categorias como **Comum, Raro, Épico, Lendário** e **Mitológico** (para valores $\ge 600$).
-2.  **Bônus por Multi-Tipo:** Pokémons com dois tipos recebem uma **promoção de um nível** na raridade, valorizando a complexidade das tipagens.
-3.  **Fator Ícone (Lógica de Negócios):** Para garantir que Pokémons culturalmente valiosos (como **Pikachu** e **Charizard**) tenham uma classificação adequada, foi implementada uma regra que os classifica como **"ÍCONE ÉPICO"**, ignorando o baixo valor de stats base e priorizando o valor percebido.
+1.  **Strength (Base Stats):** Initial rarity is defined by the total sum of Base Stats (HP, Attack, Defense, etc.), classifying the Pokémon into categories like **Common, Rare, Epic, Legendary,** and **Mythical** (for values $\ge 600$).
+2.  **Multi-Type Bonus:** Pokémon with two types receive a **one-level promotion** in rarity, valuing the complexity of dual-typings.
+3.  **Icon Factor (Business Logic):** To ensure that culturally valuable Pokémon (such as **Pikachu** and **Charizard**) have an appropriate classification, a rule was implemented to classify them as **"ICONIC EPIC"**, ignoring low base stat values and prioritizing perceived value.
 
-> **Exemplo:** Um Pokémon como **Pikachu** (stats medianos) é classificado como **ÍCONE ÉPICO**, o que reflete uma análise mais profunda do que apenas os dados brutos da API.
+> **Example:** A Pokémon like **Pikachu** (with median stats) is classified as **ICONIC EPIC**, reflecting a deeper analysis than just the raw API data.
 
 ---
 
-## Como Instalar e Rodar
+## How to Install and Run
 
-Siga os passos abaixo para iniciar o projeto em sua máquina:
+Follow the steps below to start the project on your machine:
 
-### 1. Pré-requisitos
-Certifique-se de ter o **Node.js** e o **npm** instalados.
+### 1. Prerequisites
+Ensure you have **Node.js** and **npm** installed.
 
-### 2. Configuração do Back-end
-Navegue até a pasta do servidor (`/server`) e instale as dependências:
+### 2. Back-end Setup
+Navigate to the server folder (`/server`) and install the dependencies:
 ```bash
 cd server
 npm install
